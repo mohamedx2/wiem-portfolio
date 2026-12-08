@@ -1,0 +1,5 @@
+# Files that must never be uploaded to the website
+.env*
+.vercel
+.gitignore
+.vercelignore
