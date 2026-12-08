@@ -1,390 +1,156 @@
-/* ===== 1. Colors (change them here) ===== */
+/* Colors: change them here */
 :root {
   --bg: #0f0e14;
   --card: #18161f;
-  --border: #2a2633;
   --text: #f5f3f7;
-  --muted: #a19bab;
   --pink: #ff007a;
-  --purple: #a855f7;
 }
 
-/* Light theme: JavaScript adds the class "light" to <body> */
+/* Light theme (JavaScript adds class "light" to body) */
 body.light {
   --bg: #faf7fb;
   --card: #ffffff;
-  --border: #ece4ef;
   --text: #1b1622;
-  --muted: #6b6475;
-}
-
-
-/* ===== 2. Basics ===== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   font-family: "Plus Jakarta Sans", sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  transition: background 0.3s, color 0.3s;
 }
 
-a {
-  color: var(--pink);
-  text-decoration: none;
-}
+a { color: var(--pink); }
+.pink { color: var(--pink); }
 
 section {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 60px 5%;
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 20px;
 }
 
-p + p {
-  margin-top: 12px;
-}
-
-.pink   { color: var(--pink); }
-.muted  { color: var(--muted); }
-.hidden { display: none; }
-
-/* Pink-to-purple text */
-.gradient {
-  background: linear-gradient(90deg, var(--pink), var(--purple));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-
-/* ===== 3. Navbar ===== */
-.navbar {
+/* Menu */
+header {
   position: sticky;
   top: 0;
-  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 5%;
+  padding: 15px 20px;
   background: var(--card);
-  border-bottom: 1px solid var(--border);
-}
-
-.logo {
-  font-weight: 800;
-  color: var(--text);
 }
 
 nav a {
-  color: var(--muted);
-  margin: 0 10px;
+  margin: 0 8px;
+  color: var(--text);
+  text-decoration: none;
 }
 
-nav a:hover {
-  color: var(--pink);
-}
-
-
-/* ===== 4. Buttons ===== */
 button {
-  font-family: inherit;
   cursor: pointer;
-}
-
-#themeBtn {
-  background: none;
+  font-family: inherit;
   border: none;
+  background: none;
   color: var(--text);
-  font-size: 20px;
+  font-size: 18px;
 }
 
-.btn {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 12px 22px;
-  border: 1px solid var(--pink);
-  border-radius: 30px;
-  background: var(--pink);
-  color: white;
-  font-weight: 600;
-  transition: transform 0.2s;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-}
-
-/* Year 1 / Year 2 tabs */
-.tab {
-  padding: 6px 16px;
-  margin: 0 6px 16px 0;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  background: var(--card);
-  color: var(--muted);
-}
-
-.tab.active {
-  background: var(--pink);
-  border-color: var(--pink);
-  color: white;
-}
-
-
-/* ===== 5. Hero ===== */
-.badge {
-  display: inline-block;
-  margin: 0 4px 6px 0;
-  padding: 4px 12px;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  font-size: 13px;
-}
-
+/* Hero */
 .hero {
   display: flex;
   align-items: center;
   gap: 40px;
 }
 
-.hero-text {
-  flex: 1;              /* the text takes the remaining space */
-}
+.hero h1 { font-size: 50px; margin: 10px 0; }
 
-.hero .hero-photo {   /* ".hero" in front makes it beat .cert below */
-  width: 260px;
-  height: 260px;        /* same width and height = a perfect circle */
-  object-fit: cover;    /* crop the photo instead of stretching it */
-  border-radius: 50%;   /* 50% turns the square into a circle */
+.avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;          /* makes it a circle */
   border: 4px solid var(--pink);
-  box-shadow: 0 0 0 8px rgba(255, 0, 122, 0.15),   /* soft pink ring */
-              0 10px 40px rgba(255, 0, 122, 0.35); /* glow */
+  cursor: pointer;
 }
 
-.hero h1 {
-  font-size: 60px;
-  margin-top: 20px;
-}
-
-.hero h1 + p {
-  margin-top: 10px;
-}
-
-
-/* ===== 6. Cards & grids ===== */
-.title {
-  font-size: 34px;
-  margin-bottom: 24px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 16px;
-  transition: border-color 0.2s, transform 0.2s;
-}
-
-.card:hover {
-  border-color: var(--pink);
-  transform: translateY(-3px);
-}
-
-.card h3 {
-  margin-bottom: 6px;
-}
-
-.card li {
-  margin-left: 20px;
-}
-
-.date {
-  color: var(--pink);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.skills span {
+/* Small rounded labels */
+.badge {
   display: inline-block;
-  margin: 6px;
-  padding: 10px 18px;
+  margin: 4px;
+  padding: 6px 14px;
+  border-radius: 20px;
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
 }
 
-
-/* ===== 7. Form ===== */
-label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-input,
-textarea {
-  width: 100%;
-  margin-bottom: 14px;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: inherit;
-}
-
-input:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--pink);
-}
-
-
-/* ===== 8. Footer & "back to top" button ===== */
-footer {
-  text-align: center;
-  padding: 30px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-}
-
-#toTop {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  width: 44px;
-  height: 44px;
-  line-height: 44px;
-  text-align: center;
-  border-radius: 50%;
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 24px;
+  border-radius: 30px;
   background: var(--pink);
   color: white;
-  font-size: 20px;
-  display: none;          /* JavaScript shows it after scrolling */
+  text-decoration: none;
+  font-size: 16px;
 }
 
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
 
-/* ===== 9. Experience images & popup ===== */
+.card h3 { margin: 4px 0; }
+small { color: var(--pink); font-weight: bold; }
+
+/* Experience cards: text on the left, image on the right */
 .job {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
 }
 
-/* Small preview of the attestation */
-.cert {
-  width: 90px;
+.job img { width: 80px; cursor: pointer; }
+
+/* Year tabs */
+.tab {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 15px;
+}
+
+.tab.active { background: var(--pink); color: white; }
+
+/* Form */
+input, textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  padding: 10px;
   border-radius: 8px;
-  border: 1px solid var(--border);
-  cursor: zoom-in;
-  transition: transform 0.2s;
+  border: 1px solid #444;
+  font-family: inherit;
 }
 
-.cert:hover {
-  transform: scale(1.08);
-}
+footer { text-align: center; padding: 20px; }
 
-/* Club / company logo on a card */
-.org-logo {
-  width: 90px;
-}
-
-/* Dark full-screen background */
-#modal {
+/* Popup: covers the whole screen, hidden until opened */
+#popup {
+  display: none;
   position: fixed;
-  inset: 0;              /* top, right, bottom, left = 0 */
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
   justify-content: center;
   align-items: center;
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.85);
 }
 
-/* .hidden must win over display: flex above */
-#modal.hidden {
-  display: none;
-}
+#popup img { max-width: 90%; max-height: 90%; }
 
-#modalImg {
-  max-width: 100%;
-  max-height: 85vh;      /* never taller than the screen */
-  border-radius: 10px;
-}
-
-#modalCaption {
-  margin-top: 12px;
-  color: white;
-}
-
-#modalClose {
-  position: absolute;
-  top: 16px;
-  right: 20px;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 28px;
-}
-
-
-/* ===== 10. Phones ===== */
+/* Phones */
 @media (max-width: 700px) {
-  .navbar {
-    flex-wrap: wrap;
-  }
-
-  /* The menu moves to its own line instead of disappearing */
-  nav {
-    order: 3;
-    width: 100%;
-    margin-top: 10px;
-  }
-
-  nav a {
-    margin: 0 12px 0 0;
-    font-size: 14px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h1 {
-    font-size: 42px;
-  }
-
-  /* Photo goes above the text on phones */
-  .hero {
-    flex-direction: column-reverse;
-  }
-
-  .hero .hero-photo {
-    width: 220px;
-    height: 220px;
-  }
+  .hero { flex-direction: column; text-align: center; }
+  header { flex-wrap: wrap; }
+  nav { order: 3; width: 100%; }   /* menu moves to its own line */
 }

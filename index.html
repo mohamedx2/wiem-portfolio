@@ -3,196 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wiem Saidi | AI & Cloud Portfolio</title>
-
-  <!-- Font from Google + our own stylesheet -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <title>Wiem Saidi | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===== NAVBAR ===== -->
-  <header class="navbar">
-    <a href="#home" class="logo"><span class="pink">●</span> Wiem Saidi</a>
-
+  <!-- MENU -->
+  <header>
+    <b>Wiem Saidi</b>
     <nav>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-
-    <button id="themeBtn" title="Change theme">☀</button>
+    <button onclick="toggleTheme()">🌓</button>
   </header>
 
-
-  <!-- ===== HERO ===== -->
-  <!-- Two columns: text on the left, photo on the right -->
-  <section id="home" class="hero">
-    <div class="hero-text">
+  <!-- HERO -->
+  <section class="hero">
+    <img class="avatar" src="assets/avatar.webp" alt="Wiem Saidi" onclick="openPopup('assets/devfest.webp')">
+    <div>
       <span class="badge">✨ Women in Tech</span>
       <span class="badge">🎓 2 Prepa TIC · EPI</span>
-
-      <h1>Wiem <span class="gradient">Saidi</span></h1>
-
-      <p class="muted">
-        💖 Building the future of Cloud &amp; Intelligent Systems with passion and
-        mathematical precision. Currently pursuing <b>2 Prepa TIC at EPI</b>.
-      </p>
-
-      <a href="#experience" class="btn">View Experience →</a>
-      <a href="#contact" class="btn btn-outline">✉ Contact Me</a>
+      <h1>Wiem <span class="pink">Saidi</span></h1>
+      <p>💖 Building the future of Cloud &amp; Intelligent Systems. Currently pursuing <b>2 Prepa TIC at EPI</b>.</p>
+      <a class="btn" href="#experience">View Experience</a>
     </div>
-
-    <!-- Round avatar. class "cert" = click opens the popup,
-         data-full = the bigger photo to show in the popup -->
-    <img class="hero-photo cert" src="assets/avatar.webp" data-full="assets/devfest.webp"
-         alt="Wiem Saidi at DevFest Sousse 2026">
   </section>
 
-
-  <!-- ===== ABOUT ===== -->
+  <!-- ABOUT -->
   <section id="about">
-    <h2 class="title">About Me</h2>
+    <h2>About Me</h2>
+    <div class="card">
+      <p>I am a <b>2 Prepa TIC</b> student at <b>EPI (École Pluridisciplinaire Internationale)</b>.
+         I study engineering mathematics (linear algebra, logic, analysis).</p>
+    </div>
 
-    <div class="grid">
-      <div class="card">
-        <p>
-          I am a <b>2 Prepa TIC</b> student at
-          <b>EPI (École Pluridisciplinaire Internationale)</b>.
-        </p>
-        <p>
-          I study engineering mathematics (linear algebra, logic, analysis).
-        </p>
-      </div>
+    <div class="card">
+      <h3>Curriculum</h3>
+      <button class="tab active" onclick="showYear('year2', this)">Year 2</button>
+      <button class="tab" onclick="showYear('year1', this)">Year 1</button>
 
-      <div class="card">
-        <h3>Curriculum</h3>
-
-        <!-- Each tab's data-year matches the id of a list below -->
-        <button class="tab active" data-year="year2">Year 2</button>
-        <button class="tab" data-year="year1">Year 1</button>
-
-        <ul id="year2">
-          <li>Algorithms &amp; Graph Theory</li>
-          <li>Linear Algebra &amp; Numerical Analysis</li>
-          <li>Operating Systems (C / Python)</li>
-          <li>Probability &amp; Statistics</li>
-          <li>Cloud Computing &amp; Microservices</li>
-        </ul>
-
-        <ul id="year1" class="hidden">
-          <li>Analysis &amp; Discrete Mathematics</li>
-          <li>Computer Architecture</li>
-          <li>Object-Oriented Programming</li>
-          <li>Physics &amp; Electromagnetism</li>
-          <li>Scientific English</li>
-        </ul>
-      </div>
+      <ul id="year2">
+        <li>Algorithms &amp; Graph Theory</li>
+        <li>Linear Algebra &amp; Numerical Analysis</li>
+        <li>Operating Systems (C / Python)</li>
+        <li>Probability &amp; Statistics</li>
+        <li>Cloud Computing &amp; Microservices</li>
+      </ul>
+      <ul id="year1" hidden>
+        <li>Analysis &amp; Discrete Mathematics</li>
+        <li>Computer Architecture</li>
+        <li>Object-Oriented Programming</li>
+        <li>Physics &amp; Electromagnetism</li>
+        <li>Scientific English</li>
+      </ul>
     </div>
   </section>
 
-
-  <!-- ===== EXPERIENCE (newest first) ===== -->
+  <!-- EXPERIENCE: click an image to see it big -->
   <section id="experience">
-    <h2 class="title">Experience</h2>
+    <h2>Experience</h2>
 
-    <!-- Community role: shows the club logo (no popup) -->
     <div class="card job">
       <div>
-        <span class="date">2026</span>
+        <small>2026</small>
         <h3>Communication Assistant</h3>
-        <p class="muted">GDG on Campus EPI · Google Developer Groups</p>
+        <p>GDG on Campus EPI</p>
       </div>
-      <img class="org-logo" src="https://gdgoncampusepi.com/brand/gdg-mark-dark.svg" alt="GDG on Campus EPI logo">
+      <img src="https://gdgoncampusepi.com/brand/gdg-mark-dark.svg" alt="GDG logo">
     </div>
 
-    <!-- Click an image (class "cert") to open it big in the popup -->
     <div class="card job">
       <div>
-        <span class="date">Jul – Aug 2026</span>
+        <small>Jul – Aug 2026</small>
         <h3>Intern / Employee</h3>
-        <p class="muted">La Poste Tunisienne · Poste Central de Médenine</p>
+        <p>La Poste Tunisienne · Médenine</p>
       </div>
-      <img class="cert" src="assets/laposte.webp" alt="Attestation de travail – La Poste Tunisienne">
+      <img src="assets/laposte.webp" alt="Attestation La Poste" onclick="openPopup('assets/laposte.webp')">
     </div>
 
     <div class="card job">
       <div>
-        <span class="date">Jun 2026</span>
+        <small>Jun 2026</small>
         <h3>Intern · Network Department</h3>
-        <p class="muted">Banque Zitouna · Direction Réseau · Le Kram, Tunis</p>
+        <p>Banque Zitouna · Tunis</p>
       </div>
-      <img class="cert" src="assets/zitouna.webp" alt="Attestation de stage – Banque Zitouna">
+      <img src="assets/zitouna.webp" alt="Attestation Banque Zitouna" onclick="openPopup('assets/zitouna.webp')">
     </div>
 
     <div class="card job">
       <div>
-        <span class="date">Jan 2025</span>
+        <small>Jan 2025</small>
         <h3>Intern · Production Technology</h3>
-        <p class="muted">LEONI Wiring Systems · Messaâdine, Sousse · Electrical Engineering</p>
+        <p>LEONI Wiring Systems · Sousse</p>
       </div>
-      <img class="cert" src="assets/leoni.webp" alt="Attestation de stage – LEONI Wiring Systems">
+      <img src="assets/leoni.webp" alt="Attestation LEONI" onclick="openPopup('assets/leoni.webp')">
     </div>
   </section>
 
-
-  <!-- ===== SKILLS ===== -->
+  <!-- SKILLS -->
   <section id="skills">
-    <h2 class="title">Skills</h2>
-
-    <div class="skills">
-      <span>🐍 Python</span>
-      <span>☁ Cloud</span>
-      <span>🧩 Algorithms</span>
-      <span>∑ Math</span>
-      <span>🐧 Linux</span>
-    </div>
+    <h2>Skills</h2>
+    <span class="badge">🐍 Python</span>
+    <span class="badge">☁ Cloud</span>
+    <span class="badge">🧩 Algorithms</span>
+    <span class="badge">∑ Math</span>
+    <span class="badge">🐧 Linux</span>
   </section>
 
-
-  <!-- ===== CONTACT ===== -->
+  <!-- CONTACT -->
   <section id="contact">
-    <h2 class="title">Contact</h2>
+    <h2>Contact</h2>
+    <p>✉ <a href="mailto:wiemsaidi28@gmail.com">wiemsaidi28@gmail.com</a></p>
+    <p>⌘ <a href="https://github.com/wiemsaidi">github.com/wiemsaidi</a></p>
 
-    <p>
-      ✉ <a href="mailto:wiemsaidi28@gmail.com">wiemsaidi28@gmail.com</a>
-      &nbsp;·&nbsp;
-      ⌘ <a href="https://github.com/wiemsaidi" target="_blank">github.com/wiemsaidi</a>
-    </p>
-
-    <form id="contactForm" class="card">
-      <label for="name">Your name *</label>
-      <input id="name" type="text">
-
-      <label for="email">Your email *</label>
-      <input id="email" type="email">
-
-      <label for="message">Your message *</label>
-      <textarea id="message" rows="4"></textarea>
-
-      <p id="formMsg"></p>
-      <button class="btn" type="submit">Send Message</button>
+    <!-- "required" = the browser checks the field is not empty -->
+    <form class="card" onsubmit="sendMessage(event)">
+      <input id="name" placeholder="Your name" required>
+      <textarea id="message" placeholder="Your message" rows="4" required></textarea>
+      <button class="btn">Send</button>
     </form>
   </section>
 
+  <footer>© 2026 Wiem Saidi</footer>
 
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    © 2026 Wiem Saidi · 2 Prepa TIC at EPI · AI and Cloud
-  </footer>
-
-  <!-- Small button to go back up (shown by JavaScript after scrolling) -->
-  <a href="#home" id="toTop">↑</a>
-
-  <!-- Popup (modal): hidden until an image is clicked -->
-  <div id="modal" class="hidden">
-    <button id="modalClose" title="Close">✕</button>
-    <img id="modalImg" src="" alt="">
-    <p id="modalCaption"></p>
+  <!-- POPUP: hidden at first, click anywhere to close -->
+  <div id="popup" onclick="closePopup()">
+    <img id="popupImg" src="" alt="">
   </div>
 
-  <!-- JavaScript goes last, so the HTML above is already loaded -->
   <script src="script.js"></script>
 </body>
 </html>
